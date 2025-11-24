@@ -129,12 +129,14 @@ public class PostgresIntegrationTests {
 
 					String value = sourceProperty.toString();
 
-					if(log.isInfoEnabled()) {
-						if (resolved.equals(value)) {
+					if (resolved.equals(value)) {
+						if (log.isInfoEnabled()) {
 							log.info(name + "=" + resolved);
 						}
 						else {
-							log.info(name + "=" + value + " OVERRIDDEN to " + resolved);
+							if (log.isInfoEnabled()) {
+								log.info(name + "=" + value + " OVERRIDDEN to " + resolved);
+							}
 						}
 					}
 				}
